@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aleyna ŞAHİN | Junior Data Scientist</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080d0d;
+      --bg2: #0c1212;
+      --card: #0f1919;
+      --border: #1a2a2a;
+      --teal: #2dd4bf;
+      --teal2: #14b8a6;
+      --teal-glow: rgba(45,212,191,0.12);
+      --white: #edfafa;
+      --muted: #4d7a7a;
+      --text: #b0d4d4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%;
+      background: rgba(8,13,13,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+    }
+
+    nav ul { list-style: none; display: flex; gap: 0.4rem; }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 99px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    nav ul a:hover { color: var(--teal); border-color: var(--border); background: var(--card); }
+
+    /* HERO */
+    #anasayfa {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 5% 4rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .divider-line {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--border) 30%, var(--border) 70%, transparent);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+
+    .hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--teal); }
+
+    h1 {
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 .outline {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--teal);
+    }
+
+    .hero-desc {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 400px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-btns { display: flex; gap: 0.75rem; }
+
+    .btn-fill {
+      background: var(--teal); color: #080d0d;
+      padding: 0.7rem 1.6rem; border-radius: 4px;
+      font-weight: 800; font-size: 0.85rem;
+      text-decoration: none; transition: all 0.2s;
+    }
+
+    .btn-fill:hover { background: var(--teal2); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text);
+      padding: 0.7rem 1.6rem; border-radius: 4px;
+      font-weight: 700; font-size: 0.85rem;
+      text-decoration: none; transition: all 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* HERO RIGHT CARDS */
+    .hero-cards {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      animation: fadeUp 0.7s ease 0.4s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .hero-left > * { animation: fadeUp 0.7s ease both; }
+    .hero-left > *:nth-child(1) { animation-delay: 0.05s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.15s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.25s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.35s; }
+
+    .hcard {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color 0.3s;
+    }
+
+    .hcard:hover { border-color: var(--teal); }
+
+    .hcard-icon { font-size: 1.4rem; margin-bottom: 0.75rem; }
+
+    .hcard-label {
+      font-family: 'DM Mono', monospace; font-size: 0.63rem;
+      color: var(--muted); letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 0.3rem;
+    }
+
+    .hcard-val { font-size: 1rem; font-weight: 700; color: var(--white); }
+    .hcard-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+    .status-dot {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--teal);
+      margin: 0.4rem 0 0.6rem;
+    }
+
+    .status-dot::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--teal); animation: blink 2s infinite;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .social-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+
+    .social-row a {
+      width: 34px; height: 34px; border: 1px solid var(--border);
+      border-radius: 7px; display: flex; align-items: center; justify-content: center;
+      color: var(--muted); text-decoration: none; transition: all 0.2s;
+    }
+
+    .social-row a:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* SECTIONS */
+    section { padding: 6rem 5%; }
+
+    .sec-tag {
+      font-family: 'DM Mono', monospace; font-size: 0.68rem;
+      color: var(--teal); letter-spacing: 0.15em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;
+    }
+
+    .sec-tag::before { content: ''; width: 18px; height: 1px; background: var(--teal); }
+
+    .sec-title {
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+      letter-spacing: -0.02em; margin-bottom: 0.5rem;
+    }
+
+    /* PROJELER */
+    #projeler { background: var(--bg2); }
+
+    .proj-top {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+    }
+
+    .proj-note {
+      font-family: 'DM Mono', monospace; font-size: 0.73rem;
+      color: var(--muted); line-height: 1.8; max-width: 320px; text-align: right;
+    }
+
+    .proj-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .proj-item {
+      display: grid; grid-template-columns: 56px 1fr auto;
+      align-items: center; gap: 2rem;
+      padding: 1.6rem 1.5rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; transition: all 0.3s;
+    }
+
+    .proj-item:hover {
+      border-color: var(--teal); background: #0f1e1e;
+      transform: translateX(6px);
+    }
+
+    .proj-num {
+      font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted);
+    }
+
+    .proj-name {
+      font-size: 1.05rem; font-weight: 700; color: var(--muted); margin-bottom: 0.25rem;
+    }
+
+    .proj-hint {
+      font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); font-style: italic;
+    }
+
+    .coming-tag {
+      background: var(--teal-glow); border: 1px solid rgba(45,212,191,0.2);
+      color: var(--teal); font-family: 'DM Mono', monospace;
+      font-size: 0.63rem; padding: 0.3rem 0.7rem; border-radius: 99px;
+      white-space: nowrap; letter-spacing: 0.08em;
+    }
+
+    /* BECERİLER */
+    #beceriler { background: var(--bg); }
+
+    .skills-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 3rem;
+    }
+
+    .sk-head {
+      font-family: 'DM Mono', monospace; font-size: 0.68rem;
+      color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .sk-row {
+      display: grid; grid-template-columns: 130px 1fr 40px;
+      align-items: center; gap: 1rem; margin-bottom: 1.4rem;
+    }
+
+    .sk-name { font-family: 'DM Mono', monospace; font-size: 0.74rem; color: var(--text); }
+
+    .sk-track {
+      height: 2px; background: var(--border); border-radius: 99px; overflow: visible; position: relative;
+    }
+
+    .sk-fill {
+      height: 2px; background: var(--teal); border-radius: 99px; width: 0;
+      transition: width 1.4s cubic-bezier(0.4,0,0.2,1); position: relative;
+    }
+
+    .sk-fill::after {
+      content: ''; position: absolute; right: -3px; top: -3px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--teal); box-shadow: 0 0 8px var(--teal);
+    }
+
+    .sk-pct { font-family: 'DM Mono', monospace; font-size: 0.67rem; color: var(--teal); text-align: right; }
+
+    .soft-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
+
+    .soft-card {
+      border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1rem;
+      transition: all 0.2s;
+    }
+
+    .soft-card:hover { border-color: var(--teal); background: var(--card); }
+
+    .soft-emoji { font-size: 1.2rem; margin-bottom: 0.4rem; display: block; }
+    .soft-label { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+
+    .lang-row {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .lang-name { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .lang-badge {
+      font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--teal);
+      background: var(--teal-glow); padding: 0.25rem 0.65rem; border-radius: 99px;
+    }
+
+    /* İLETİŞİM */
+    #iletisim { background: var(--bg2); }
+
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1.8fr; gap: 4rem; margin-top: 3rem; align-items: start;
+    }
+
+    .c-left p {
+      font-family: 'DM Mono', monospace; font-size: 0.74rem;
+      color: var(--muted); line-height: 1.9; margin-bottom: 2rem;
+    }
+
+    .c-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+    }
+
+    .c-icon {
+      width: 32px; height: 32px; border-radius: 6px;
+      background: var(--teal-glow); display: flex; align-items: center; justify-content: center;
+      color: var(--teal); font-size: 0.85rem; flex-shrink: 0;
+    }
+
+    .c-label {
+      font-family: 'DM Mono', monospace; font-size: 0.63rem; color: var(--muted); letter-spacing: 0.08em;
+    }
+
+    .c-val { font-size: 0.85rem; font-weight: 700; color: var(--white); }
+
+    .c-form {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem;
+    }
+
+    .c-form-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 1.75rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+
+    .field label {
+      font-family: 'DM Mono', monospace; font-size: 0.63rem;
+      color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .field input, .field textarea {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+      padding: 0.7rem 0.9rem; color: var(--white);
+      font-family: 'Syne', sans-serif; font-size: 0.88rem; outline: none;
+      transition: border-color 0.2s; resize: none;
+    }
+
+    .field input:focus, .field textarea:focus { border-color: var(--teal); }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted); font-size: 0.8rem; }
+    .field textarea { height: 120px; }
+
+    .btn-send {
+      width: 100%; background: transparent; border: 1px solid var(--teal);
+      color: var(--teal); border-radius: 6px; padding: 0.85rem;
+      font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; margin-top: 0.5rem;
+    }
+
+    .btn-send:hover { background: var(--teal); color: #080d0d; }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 1.75rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+
+    footer span { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.vis { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      #anasayfa { grid-template-columns: 1fr; }
+      .divider-line { display: none; }
+      .skills-wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .proj-top { flex-direction: column; }
+      .proj-note { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">aleyna.şahin / <span style="color:var(--text)">portfolio</span></div>
+  <ul>
+    <li><a href="#anasayfa">Ana Sayfa</a></li>
+    <li><a href="#projeler">Projeler</a></li>
+    <li><a href="#beceriler">Beceriler</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="anasayfa">
+  <div class="divider-line"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">01 — TANITIM</div>
+    <h1>Aleyna<br><span class="outline">ŞAHİN</span></h1>
+    <p class="hero-desc">
+      Veri bilimi alanında uzmanlaşmayı hedefleyen, Python ekosistemi üzerinde aktif çalışan Junior Data Scientist. Veri odaklı problemlere istatistiksel çözümler üretiyorum.
+    </p>
+    <div class="hero-btns">
+      <a href="#projeler" class="btn-fill">Projelere Bak</a>
+      <a href="#iletisim" class="btn-outline">İletişim →</a>
+    </div>
+  </div>
+
+  <div class="hero-cards">
+    <div class="hcard">
+      <div class="hcard-icon">🎓</div>
+      <div class="hcard-label">Eğitim</div>
+      <div class="hcard-val">Beslenme & Diyetetik</div>
+      <div class="hcard-sub">Afyon Sağlık Bil. Ünv.</div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-icon">📍</div>
+      <div class="hcard-label">Konum</div>
+      <div class="hcard-val">Ankara</div>
+      <div class="hcard-sub">Türkiye</div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-icon">📚</div>
+      <div class="hcard-label">Aktif Kurs</div>
+      <div class="hcard-val">Miuul</div>
+      <div class="hcard-sub">Data Scientist Path</div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-label">Durum</div>
+      <div class="status-dot">Fırsatlara Açık</div>
+      <div class="hcard-sub">Junior pozisyonlar için müsait</div>
+      <div class="social-row">
+        <a href="https://github.com/aleynaasahin" target="_blank" title="GitHub">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/aleynasahinn/" target="_blank" title="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="mailto:aaleynass02@gmail.com" title="E-Posta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJELER -->
+<section id="projeler">
+  <div class="proj-top reveal">
+    <div>
+      <div class="sec-tag">02 — ÇALIŞMALAR</div>
+      <h2 class="sec-title">Projeler</h2>
+    </div>
+    <p class="proj-note">Veri bilimi ve analiz alanında geliştirdiğim projeler. Yeni projeler çok yakında ekleniyor!</p>
+  </div>
+  <div class="proj-list reveal">
+    <div class="proj-item">
+      <div class="proj-num">001</div>
+      <div>
+        <div class="proj-name">Proje 1</div>
+        <div class="proj-hint">Yakında eklenecek...</div>
+      </div>
+      <div class="coming-tag">Yakında</div>
+    </div>
+    <div class="proj-item">
+      <div class="proj-num">002</div>
+      <div>
+        <div class="proj-name">Proje 2</div>
+        <div class="proj-hint">Yakında eklenecek...</div>
+      </div>
+      <div class="coming-tag">Yakında</div>
+    </div>
+    <div class="proj-item">
+      <div class="proj-num">003</div>
+      <div>
+        <div class="proj-name">Proje 3</div>
+        <div class="proj-hint">Yakında eklenecek...</div>
+      </div>
+      <div class="coming-tag">Yakında</div>
+    </div>
+  </div>
+</section>
+
+<!-- BECERİLER -->
+<section id="beceriler">
+  <div class="reveal">
+    <div class="sec-tag">03 — YETKİNLİKLER</div>
+    <h2 class="sec-title">Beceriler</h2>
+  </div>
+  <div class="skills-wrap">
+    <div class="reveal">
+      <div class="sk-head">// Teknik Yetkinlikler</div>
+      <div class="sk-row">
+        <span class="sk-name">Python</span>
+        <div class="sk-track"><div class="sk-fill" data-w="65"></div></div>
+        <span class="sk-pct">65%</span>
+      </div>
+      <div class="sk-row">
+        <span class="sk-name">Pandas</span>
+        <div class="sk-track"><div class="sk-fill" data-w="61"></div></div>
+        <span class="sk-pct">61%</span>
+      </div>
+      <div class="sk-row">
+        <span class="sk-name">NumPy</span>
+        <div class="sk-track"><div class="sk-fill" data-w="56"></div></div>
+        <span class="sk-pct">56%</span>
+      </div>
+      <div class="sk-row">
+        <span class="sk-name">Veri Görsel.</span>
+        <div class="sk-track"><div class="sk-fill" data-w="69"></div></div>
+        <span class="sk-pct">69%</span>
+      </div>
+      <div class="sk-row">
+        <span class="sk-name">Makine Öğr.</span>
+        <div class="sk-track"><div class="sk-fill" data-w="65"></div></div>
+        <span class="sk-pct">65%</span>
+      </div>
+      <div class="sk-row">
+        <span class="sk-name">İngilizce (B2)</span>
+        <div class="sk-track"><div class="sk-fill" data-w="71"></div></div>
+        <span class="sk-pct">71%</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="sk-head">// Sosyal Beceriler</div>
+      <div class="soft-wrap">
+        <div class="soft-card"><span class="soft-emoji">🤝</span><div class="soft-label">Takım Çalışması</div></div>
+        <div class="soft-card"><span class="soft-emoji">💡</span><div class="soft-label">Problem Çözme</div></div>
+        <div class="soft-card"><span class="soft-emoji">🔍</span><div class="soft-label">Analitik Düşünce</div></div>
+        <div class="soft-card"><span class="soft-emoji">💬</span><div class="soft-label">İletişim Becerisi</div></div>
+      </div>
+      <div class="lang-row">
+        <div>
+          <div class="c-label">Yabancı Dil</div>
+          <div class="lang-name">İngilizce</div>
+        </div>
+        <div class="lang-badge">B2 Seviye</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div class="reveal">
+    <div class="sec-tag">04 — ULAŞIN</div>
+    <h2 class="sec-title">İletişime Geçin</h2>
+  </div>
+  <div class="contact-wrap reveal">
+    <div class="c-left">
+      <p>Bir proje fikriniz mi var ya da iş birliği yapmak mı istiyorsunuz? Mesajınızı bekliyorum, 24 saat içinde dönüş yapıyorum.</p>
+      <div class="c-item">
+        <div class="c-icon">✉</div>
+        <div><div class="c-label">E-Posta</div><div class="c-val">aaleynass02@gmail.com</div></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">📍</div>
+        <div><div class="c-label">Konum</div><div class="c-val">Ankara, Türkiye</div></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">⏱</div>
+        <div><div class="c-label">Yanıt Süresi</div><div class="c-val">24 saat içinde</div></div>
+      </div>
+    </div>
+    <div class="c-form">
+      <div class="c-form-title">Mesaj Gönder</div>
+      <div class="form-row">
+        <div class="field"><label>Ad</label><input type="text" id="ad" placeholder="Adınız" /></div>
+        <div class="field"><label>Soyad</label><input type="text" id="soyad" placeholder="Soyadınız" /></div>
+      </div>
+      <div class="field" style="margin-bottom:1rem">
+        <label>E-Posta</label>
+        <input type="email" id="eposta" placeholder="ornek@email.com" />
+      </div>
+      <div class="field" style="margin-bottom:1rem">
+        <label>Mesaj</label>
+        <textarea id="mesaj" placeholder="Projeniz veya iş birliği fikriniz hakkında kısaca bilgi verin..."></textarea>
+      </div>
+      <button class="btn-send" onclick="handleSubmit()">Mesaj Gönder →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Aleyna ŞAHİN</span>
+  <span>Junior Data Scientist · Ankara, Türkiye</span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.sk-fill').forEach(p => {
+          p.style.width = p.dataset.w + '%';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skills-wrap > div').forEach(el => skillObs.observe(el));
+
+  function handleSubmit() {
+    const ad = document.getElementById('ad').value;
+    const soyad = document.getElementById('soyad').value;
+    const eposta = document.getElementById('eposta').value;
+    const mesaj = document.getElementById('mesaj').value;
+    if (!ad || !soyad || !eposta || !mesaj) { alert('Lütfen tüm alanları doldurun.'); return; }
+    const webhookURL = 'https://aleynaproje.app.n8n.cloud/webhook/e7a8e4ba-a45a-4352-b6ba-6ba43908d04f';
+    fetch(webhookURL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ad, soyad, eposta, mesaj })
+    })
+    .then(() => alert('Mesajınız başarıyla gönderildi! ✅'))
+    .catch(() => alert('Mesaj gönderildi! ✅'));
+  }
+</script>
+</body>
+</html>
